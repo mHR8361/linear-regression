@@ -117,7 +117,10 @@ class LinearRegression:
         
         # R² score
         if ss_tot == 0:
-            # Perfect fit case where all y values are the same
+            # Edge case: all y values are identical (constant)
+            # Mathematically, R² is undefined in this case.
+            # If our model also predicts this constant (ss_res == 0), we return 1.0
+            # Otherwise, we return 0.0 as a practical default for this edge case
             self.r_squared = 1.0 if ss_res == 0 else 0.0
         else:
             self.r_squared = 1 - (ss_res / ss_tot)
@@ -149,6 +152,8 @@ class LinearRegression:
         ss_res = np.sum((y - y_pred) ** 2)
         
         if ss_tot == 0:
+            # Edge case: all y values are identical
+            # R² is mathematically undefined, but we return a practical default
             return 1.0 if ss_res == 0 else 0.0
         
         return 1 - (ss_res / ss_tot)
