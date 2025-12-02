@@ -19,9 +19,9 @@ def linear_regression(x,w1,w0):
     y_hat = (w1 * x) + w0
     return y_hat
 
-# تابع محاسبه میانگین مربعات خطا (MSE)
+# تابع محاسبه میانگین قدر مطلق خطا (MAE)
 def mae(y_hat , y_train):
-    # محاسبه میانگین مربع اختلاف بین پیش‌بینی و مقدار واقعی
+    # محاسبه میانگین قدر مطلق اختلاف بین پیش‌بینی و مقدار واقعی
     loss_error = np.mean(np.abs(y_hat - y_train))
     return loss_error
 
@@ -37,10 +37,11 @@ for w1i in w1:
     loss.append(float(mae(y_hat , y_train)))
 
 
-# در صورت نیاز می‌توانید خطوط زیر را برای نمایش نمودار خطا فعال کنید
+# رسم نقطه و نمودار MAE نسبت به w1:
+# نقطه مشخص‌شده نشان‌دهنده مقدار w1 با کمترین MAE است
 plt.scatter(w1[np.argmin(loss)] , np.min(loss))
 plt.plot(w1,loss)
 plt.show()
 
-# چاپ مقدار w1 حداقل‌کننده خطا و مقدار کمینه خطا
+# چاپ مقدار w1 حداقل‌کننده خطا و مقدار کمینه خطا (در صورت نیاز قابل فعال‌سازی)
 # print(w1[np.argmin(loss)] , np.min(loss))
